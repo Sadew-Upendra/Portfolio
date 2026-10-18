@@ -38,15 +38,15 @@ function SceneBackground() {
       {/* Mobile View: Dedicated Vertical Image Background */}
       <div className="block md:hidden h-full w-full relative">
         <img
-          src="/images/hero-workspace-mobile.png"
+          src="/images/hero-workspace-mobile-1.png"
           alt="Developer workspace vertical portrait"
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[center_70%]"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(10,10,12,0.9) 0%, rgba(10,10,12,0.7) 50%, rgba(10,10,12,0.95) 100%)",
+              "linear-gradient(180deg, rgba(10,10,12,0.98) 0%, rgba(10,10,12,0.75) 40%, rgba(10,10,12,0.4) 65%, rgba(10,10,12,0.95) 100%)",
           }}
         />
       </div>
@@ -59,29 +59,31 @@ export function Hero() {
     <section className="relative min-h-screen w-full overflow-hidden bg-black">
       <SceneBackground />
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-content flex-col justify-center px-6 pt-12 pb-16 md:px-12 md:pt-20">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-content flex-col justify-start pt-24 pb-16 px-6 md:justify-center md:px-12 md:pt-20">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-xl"
         >
-          <h1 className="mt-4 font-display text-6xl font-black leading-[0.95] md:text-7xl lg:text-[5.5rem]">
+          <h1 className="mt-1.5 font-display text-[2.75rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] font-black leading-[0.95] md:mt-4">
             {siteConfig.name.split(" ")[0]}
             <br />
             {siteConfig.name.split(" ").slice(1).join(" ")}
           </h1>
 
-          <div className="mt-4 text-2xl text-lamp md:text-3xl lg:text-4xl">
+          <div className="mt-2.5 text-xl font-bold text-lamp sm:text-2xl md:text-3xl lg:text-4xl md:mt-4">
             <TypewriterTitle roles={siteConfig.roles} />
           </div>
 
-          <p className="mt-8 max-w-sm text-base text-muted md:text-lg">{siteConfig.tagline}</p>
+          <p className="mt-4 max-w-sm text-xs sm:text-base text-muted md:text-lg md:mt-8">
+            {siteConfig.tagline}
+          </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-5 flex flex-row items-center gap-2.5 sm:gap-4 md:mt-8">
             <a
               href="#projects"
-              className="rounded-full bg-lamp px-6 py-3 text-sm font-bold text-[#1A1206] shadow-md transition hover:brightness-110"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-lamp px-4 py-3 font-mono text-[11px] font-bold text-[#1A1206] shadow-md transition hover:brightness-110 sm:px-6 sm:text-sm"
             >
               VIEW PROJECTS
             </a>
@@ -89,10 +91,10 @@ export function Hero() {
               href={siteConfig.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-ink/60 px-6 py-3 text-sm font-bold text-ink transition hover:border-lamp hover:text-lamp"
+              className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border-2 border-ink/60 bg-black/20 px-4 py-3 font-mono text-[11px] font-bold text-ink transition hover:border-lamp hover:text-lamp sm:px-6 sm:text-sm backdrop-blur-[2px]"
             >
-              <Download size={16} />
-              DOWNLOAD CV
+              <Download size={14} />
+              <span>DOWNLOAD CV</span>
             </a>
           </div>
         </motion.div>
