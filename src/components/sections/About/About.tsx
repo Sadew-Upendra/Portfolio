@@ -19,14 +19,14 @@ export function About() {
       subtitle: "IJSE Certified",
     },
     {
-      icon: Users,
-      title: "Active Leadership",
-      subtitle: "CSSA & IEEE Member",
+      icon: Shield,
+      title: "DevOps & AI",
+      subtitle: "Areas of Interest",
     },
     {
-      icon: Shield,
-      title: "Cybersecurity & AI",
-      subtitle: "Specialization Areas",
+      icon: Users,
+      title: "Tech Communities",
+      subtitle: "CSSA · ISACA · IEEE",
     },
   ];
 
@@ -75,16 +75,16 @@ export function About() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex flex-col justify-between"
           >
-            {/* Improved Bio Narrative Text */}
+            
             <div className="space-y-4 text-[15px] md:text-[17px] leading-relaxed text-muted/90">
               <p>
-                I&apos;m a <span className="font-semibold text-ink">Computer Science undergraduate</span> at the University of Kelaniya, driven by a commitment to building robust, high-performance software systems. My engineering background spans full-stack web platforms, distributed backends, and desktop applications.
+                I&apos;m a <span className="font-semibold text-ink">Computer Science undergraduate</span> at the University of Kelaniya who enjoys building software that is clearly structured, reliable, and easy to maintain. My work spans full-stack web platforms, distributed backends, and desktop applications.
               </p>
               <p>
-                With core foundations strengthened through a <span className="font-semibold text-ink">Comprehensive Master Java Developer</span> certification from IJSE, I focus on bridging scalable backend architectures with intuitive, modern UI design patterns.
+                With strong software engineering foundations gained through the <span className="font-semibold text-ink">Comprehensive Master Java Developer</span> program at IJSE, I focus on bridging scalable backend services with clean, intuitive user interfaces—taking ideas from initial design to production-ready systems.
               </p>
               <p>
-                Beyond code, I contribute to community growth through student chapter involvement in the <span className="font-semibold text-ink">CSSA</span>, <span className="font-semibold text-ink">ISACA</span>, and <span className="font-semibold text-ink">IEEE</span>, while advancing my technical scope in <span className="text-lamp font-medium">Artificial Intelligence</span> and <span className="text-lamp font-medium">Cybersecurity</span>.
+                My core technical interests lie in <span className="text-lamp font-medium">DevOps</span> and <span className="text-lamp font-medium">Artificial Intelligence</span>, exploring how intelligent systems and automated infrastructure come together in production.
               </p>
             </div>
 
