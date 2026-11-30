@@ -14,6 +14,7 @@ import { Chatbot } from "@/components/chatbot/Chatbot";
 import { Experience } from "@/components/sections/Experience/Experience";
 import { Services } from "@/components/sections/Services/Services";
 import { Profiles } from "@/components/sections/Profiles/Profiles";
+import { TechMarquee } from "@/components/sections/Marquee/TechMarquee";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <main>
         <Hero/>
         <About/>
+        <TechMarquee />
         <Education/>
         {/* <Experience/> */}
         <Skills/>
