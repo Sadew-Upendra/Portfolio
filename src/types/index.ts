@@ -102,7 +102,7 @@ export interface VolunteerRole {
   title: string;
   period: string;
   badge?: string;
-  description: string;
+  description?: string;
   highlights?: string[];
 }
 

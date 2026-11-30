@@ -13,18 +13,15 @@ export const volunteering: VolunteerOrganization[] = [
         period: "2026 — Present",
         badge: "EVENT LEADERSHIP",
         description:
-          "Contributing to the planning, delegate management, and operational execution for Cipherhunt'26, a university-level cybersecurity CTF competition.",
+          "Handling delegate coordination and event logistics for Cipherhunt '26, the inter-university Capture The Flag (CTF) competition.",
         highlights: [
-          "Coordinating delegate communications, registration pipelines, and participant inquiries.",
-          "Facilitating cross-team logistics to ensure smooth execution of competition events.",
+          "Managing delegate registrations, communications, and participant support.",
+          "Coordinating with organizing teams to streamline event-day operations.",
         ],
       },
       {
-        title: "Active Student Member",
+        title: "Student Member",
         period: "2026 — Present",
-        badge: "COMMUNITY",
-        description:
-          "Engaging in university cybersecurity awareness programs, IT governance sessions, and technical community initiatives.",
       },
     ],
   },
@@ -38,9 +35,6 @@ export const volunteering: VolunteerOrganization[] = [
       {
         title: "Student Member",
         period: "2025 — Present",
-        badge: "COMMUNITY",
-        description:
-          "Collaborating with CS undergraduates on technical workshops, peer hackathons, and departmental tech activities.",
       },
     ],
   },
@@ -49,14 +43,11 @@ export const volunteering: VolunteerOrganization[] = [
     organization: "IEEE Student Branch",
     location: "University of Kelaniya",
     mainBadge: "GLOBAL NETWORK",
-    overallPeriod: "Upcoming (Nov 2026)",
+    overallPeriod: "2026 — Present",
     roles: [
       {
         title: "Student Member",
-        period: "Upcoming (Nov 2026)",
-        badge: "MEMBERSHIP",
-        description:
-          "Joining the student IEEE chapter to participate in student developer tracks, technical symposiums, and professional engineering networks.",
+        period: "2026 — Present",
       },
     ],
   },
