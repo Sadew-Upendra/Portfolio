@@ -18,6 +18,52 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "reliefgrid",
+    title: "ReliefGrid",
+    subtitle: "Disaster Relief Coordination Platform",
+    summary:
+      "Live map disaster relief platform with AI-triaged requests, PostGIS supply matching, and event-driven microservices.",
+    image: null,
+    tech: ["Spring Boot", "Next.js", "PostgreSQL", "Kafka", "Kubernetes", "AWS"],
+    repo: {
+      type: "single",
+      url: "https://github.com/Sadew-Upendra/ReliefGrid",
+    },
+    live: null,
+    featured: true,
+    details: {
+      fullTech: [
+        "Spring Boot 4",
+        "Java 21",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "PostgreSQL + PostGIS",
+        "Apache Kafka",
+        "Python / FastAPI",
+        "scikit-learn",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "AWS (EKS, RDS, MSK)",
+        "Prometheus & Grafana",
+      ],
+      overview:
+        "A real-time disaster relief coordination platform built for citizens, volunteers, NGOs, and coordinators to report emergencies, track supplies, and dispatch aid on a unified live map with English, Sinhala, and Tamil support.",
+      problem:
+        "During floods and landslides, emergency requests scattered across social media lead to duplicated efforts, uncoordinated volunteers, and supply shortages in critical areas while donations pile up elsewhere.",
+      approach:
+        "Designed a package-by-feature Spring Boot modular monolith paired with a dedicated Python FastAPI AI microservice and a multilingual Next.js PWA frontend. Asynchronous communication via Apache Kafka ensures citizen requests are never blocked even if downstream AI or notification services experience downtime.",
+      architecture:
+        "Next.js PWA (MapLibre GL, next-intl) communicates over HTTPS/JWT with a Spring Boot 4 API backed by PostgreSQL 17 + PostGIS. Domain events stream through Apache Kafka to a FastAPI ML service (scikit-learn) for triage and forecasting, monitored via Prometheus and Grafana, and provisioned on AWS (EKS, RDS, MSK) using Terraform and Kubernetes.",
+      challenges: [
+        "Preventing double-booking of volunteer tasks during high-concurrency emergency spikes using safe state transitions and audit logging.",
+        "Matching urgent requests with the nearest available supply points holding required items via PostGIS geospatial queries.",
+        "Automating free-text urgency classification and resource demand forecasting without adding latency to citizen submissions.",
+      ],
+    },
+  },
+  {
     slug: "gearrentpro",
     title: "GearRentPro",
     subtitle: "Equipment Rental Platform",

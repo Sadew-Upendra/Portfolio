@@ -63,6 +63,7 @@ export interface Project {
   // Not filled in yet for any current project, but the page and types
   // are ready for when a larger project needs them.
   details?: {
+    fullTech: string[];
     overview: string;
     problem: string;
     approach: string;
