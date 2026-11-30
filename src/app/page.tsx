@@ -13,6 +13,7 @@ import { Skills } from "@/components/sections/Skills/Skills";
 import { Chatbot } from "@/components/chatbot/Chatbot";
 import { Experience } from "@/components/sections/Experience/Experience";
 import { Services } from "@/components/sections/Services/Services";
+import { Profiles } from "@/components/sections/Profiles/Profiles";
 
 export default function Home() {
   return (
@@ -27,7 +28,8 @@ export default function Home() {
         <Projects/>
         <Certificates/>
         <GithubStats/>
-        <GallerySection/>
+        {/* <Profiles /> */}
+        {/* <GallerySection/> */}
         {/* <Services/> */}
         <Contact/>
       </main>

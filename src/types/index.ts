@@ -163,3 +163,23 @@ export interface TestimonialItem {
   rating: number;
   createdAt: string;
 }
+
+export type ProfileIconKey =
+  | "leetcode"
+  | "hackerrank"
+  | "certdirectory"
+  | "credly"
+  | "kaggle"
+  | "codeforces"
+  | "codechef"
+  | "geeksforgeeks";
+
+export interface CodingProfile {
+  id: string;
+  platform: string; // "LeetCode"
+  handle: string; // shown on the card, e.g. "sadew-upendra"
+  url: string;
+  iconKey: ProfileIconKey;
+  // Optional, typed in by hand (no official public API exists).
+  stat?: { label: string; value: string };
+}
