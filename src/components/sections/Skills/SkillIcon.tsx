@@ -25,9 +25,26 @@ import {
   SiScikitlearn,
   SiPandas,
   SiLinux,
+  SiSpringboot,
+  SiHibernate,
+  SiGraphql,
+  SiSupabase,
+  SiGithubactions,
+  SiPostgresql,
+  SiHuggingface,
+  SiOllama,
+  SiLangchain,
+  SiVite,
+  SiApachekafka,
+  SiRedis,
+  SiTerraform,
+  SiJenkins,
+  SiKubernetes,
+  SiPrometheus,
+  SiGrafana,
 } from "react-icons/si";
 import { FaJava, FaAws } from "react-icons/fa6";
-import { TbBrandCSharp } from "react-icons/tb";
+import { TbBrandCSharp, TbApi } from "react-icons/tb";
 import { VscCode, VscAzure } from "react-icons/vsc";
 import {
   Braces,
@@ -40,6 +57,11 @@ import {
   BrainCircuit,
   Sparkles,
   Bot,
+  KeyRound,
+  Workflow,
+  ServerCog,
+  ArrowLeftRight,
+  Webhook
 } from "lucide-react";
 import { DiVisualstudio } from "react-icons/di";
 
@@ -79,12 +101,24 @@ const iconMap: Record<string, IconConfig> = {
   nextjs: { component: SiNextdotjs, colorClass: "text-ink" },
   tailwind: { component: SiTailwindcss, colorClass: "text-[#06B6D4]" },
   spring: { component: SiSpring, colorClass: "text-[#6DB33F]" },
+  springboot: { component: SiSpringboot, colorClass: "text-[#6DB33F]" },
   nodejs: { component: SiNodedotjs, colorClass: "text-[#339933]" },
   express: { component: SiExpress, colorClass: "text-ink" },
   dotnet: { component: Layers, colorClass: "text-[#512BD4]" },
+  vite: { component: SiVite, colorClass: "text-[#646CFF]" },
+  kafka: { component: SiApachekafka, colorClass: "text-ink" },
+
+  // Backend & APIs
+  rest: { component: Webhook, colorClass: "text-lamp" },
+  jwt: { component: KeyRound, colorClass: "text-[#D63AFF]" },
+  hibernate: { component: SiHibernate, colorClass: "text-[#59666C]" },
+  graphql: { component: SiGraphql, colorClass: "text-[#E10098]" },
 
   // Databases & Tools
   mysql: { component: SiMysql, colorClass: "text-[#4479A1]" },
+  supabase: { component: SiSupabase, colorClass: "text-[#3ECF8E]" },
+  postgresql: { component: SiPostgresql, colorClass: "text-[#4169E1]" },
+  redis: { component: SiRedis, colorClass: "text-[#DC382D]" },
   mongodb: { component: SiMongodb, colorClass: "text-[#47A248]" },
   sqlserver: { component: Database, colorClass: "text-[#CC292B]" },
   postman: { component: SiPostman, colorClass: "text-[#FF6C37]" },
@@ -98,6 +132,13 @@ const iconMap: Record<string, IconConfig> = {
   aws: { component: FaAws, colorClass: "text-[#FF9900]" },
   azure: { component: VscAzure, colorClass: "text-[#0089D6]" },
   linux: { component: SiLinux, colorClass: "text-[#FCC624]" },
+  githubactions: { component: SiGithubactions, colorClass: "text-[#2088FF]" },
+  cicd: { component: Workflow, colorClass: "text-[#2088FF]" },
+  kubernetes: { component: SiKubernetes, colorClass: "text-[#326CE5]" },
+  terraform: { component: SiTerraform, colorClass: "text-[#7B42BC]" },
+  jenkins: { component: SiJenkins, colorClass: "text-[#D24939]" },
+  prometheus: { component: SiPrometheus, colorClass: "text-[#E6522C]" },
+  grafana: { component: SiGrafana, colorClass: "text-[#F46800]" },
 
   // AI & Machine Learning
   openai: { component: OpenAIIcon, colorClass: "text-[#412991] dark:text-[#10A37F]" },
@@ -107,14 +148,16 @@ const iconMap: Record<string, IconConfig> = {
   pandas: { component: SiPandas, colorClass: "text-[#150458] dark:text-[#E70488]" },
   ai: { component: BrainCircuit, colorClass: "text-lamp" },
   genai: { component: Sparkles, colorClass: "text-lamp" },
-  langchain: { component: Bot, colorClass: "text-[#38BDF8]" },
+  huggingface: { component: SiHuggingface, colorClass: "text-[#FFD21E]" },
+  ollama: { component: SiOllama, colorClass: "text-ink" },
+  langchain: { component: SiLangchain, colorClass: "text-[#1C3C3C] dark:text-[#38BDF8]" },
 
   // Concepts
-  rest: { component: Network, colorClass: "text-lamp" },
   oop: { component: Boxes, colorClass: "text-lamp" },
   dsa: { component: Binary, colorClass: "text-lamp" },
   security: { component: ShieldCheck, colorClass: "text-lamp" },
   layers: { component: LayersIcon, colorClass: "text-lamp" },
+  microservices: { component: ServerCog, colorClass: "text-lamp" },
 };
 
 export function SkillIcon({
