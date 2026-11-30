@@ -50,4 +50,11 @@ export const certificates: Certificate[] = [
     year: "2026",
     image: "/images/certificates/web_beginner-uom.jpg",
   },
+  {
+    id: "simplilearn-skillquest",
+    title: "SkillQuest - Generative AI Literacy",
+    issuer: "Simplilearn",
+    year: "2026",
+    image: "/images/certificates/SkillQuest-Generative_AI_Literacy-SimpliLearn.jpg",
+  },
 ];
