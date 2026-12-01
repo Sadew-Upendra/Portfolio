@@ -2,22 +2,22 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  CheckCircle2, 
-  Star, 
-  Send, 
-  Plus, 
-  X, 
-  ChevronLeft, 
+import {
+  CheckCircle2,
+  Star,
+  Send,
+  Plus,
+  X,
+  ChevronLeft,
   ChevronRight,
-  MessageSquareQuote,
-  Terminal
+  Quote,
+  Sparkles,
 } from "lucide-react";
 import { ServiceNavbar } from "@/components/layout/ServiceNavbar";
 import { Container } from "@/components/ui/Container";
 import { services } from "@/data/services";
-import { Contact } from "@/components/sections/Contact/Contact";
 import { supabase } from "@/lib/supabase";
+import { ServiceContact } from "@/components/sections/Services/ServiceContact";
 
 export interface TestimonialItem {
   id: string;
@@ -28,17 +28,25 @@ export interface TestimonialItem {
   created_at?: string;
 }
 
+const CARD_ACCENT_LINES: Record<string, string> = {
+  "devops-cloud": "via-sky-400/60",
+  "fullstack-web": "via-amber-400/70",
+  "ai-software-architecture": "via-violet-400/60",
+};
+
 export default function ServicesPage() {
   const [feedbacks, setFeedbacks] = useState<TestimonialItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Form State
+  // Modal Form State
   const [formData, setFormData] = useState({ name: "", role: "", comment: "", rating: 5 });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  // 1. Fetch Realtime Feedback from Supabase Database
+  // 1. Fetch Realtime Feedback from Supabase
   const fetchFeedbacks = useCallback(async () => {
     try {
       setIsLoading(true);
@@ -63,14 +71,24 @@ export default function ServicesPage() {
     fetchFeedbacks();
   }, [fetchFeedbacks]);
 
-  // 2. Auto-rotate Carousel with Safe Bounds
+  // 2. Auto-rotate Carousel (pauses on hover or when modal is open)
   useEffect(() => {
-    if (feedbacks.length <= 1) return;
+    if (feedbacks.length <= 1 || isPaused || isFormOpen) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % feedbacks.length);
     }, 6000);
     return () => clearInterval(interval);
-  }, [feedbacks.length]);
+  }, [feedbacks.length, isPaused, isFormOpen]);
+
+  // 3. Close Modal on Escape Key
+  useEffect(() => {
+    if (!isFormOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsFormOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isFormOpen]);
 
   const handleNext = () => {
     if (feedbacks.length === 0) return;
@@ -82,12 +100,13 @@ export default function ServicesPage() {
     setCurrentIndex((prev) => (prev - 1 + feedbacks.length) % feedbacks.length);
   };
 
-  // 3. Submit Feedback directly to Database
+  // 4. Submit Feedback
   const handleSubmitFeedback = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.comment.trim()) return;
 
     setIsSubmitting(true);
+    setSubmitError(null);
 
     const payload = {
       name: formData.name.trim(),
@@ -100,222 +119,264 @@ export default function ServicesPage() {
 
     if (error) {
       console.error("Error inserting testimonial:", error.message);
+      setSubmitError("Unable to submit feedback right now. Please try again.");
     } else {
       setFormData({ name: "", role: "", comment: "", rating: 5 });
       setIsFormOpen(false);
-      await fetchFeedbacks(); // Refresh stream
-      setCurrentIndex(0); // Reset carousel to newly posted feedback
+      await fetchFeedbacks();
+      setCurrentIndex(0);
     }
 
     setIsSubmitting(false);
   };
 
-  // Ensure current feedback is safe from out-of-bounds errors
   const currentFeedback = feedbacks[currentIndex] || feedbacks[0];
 
   return (
     <>
       <ServiceNavbar />
-      <main className="min-h-screen pb-24 pt-32 md:pt-36 bg-bg">
+      <main className="min-h-screen bg-bg pb-20 pt-32 md:pt-36">
         <Container className="max-w-7xl px-4 sm:px-6">
-          
-          {/* Header */}
+          {/* Editorial Header */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="mb-14 border-l-2 border-lamp/60 pl-4 sm:pl-6"
           >
-            <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-lamp uppercase">
-              WHAT I DO
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-lamp">
+              What I Do
             </p>
-            <h1 className="mt-1 font-display text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Services & Capabilities
+            <h1 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Services &amp; Capabilities
             </h1>
-            <p className="mt-2 text-xs sm:text-sm text-muted/80 max-w-2xl leading-relaxed font-sans">
-              Specialized engineering solutions across cloud infrastructure automation, modern full-stack web applications, and desktop software architecture.
+            <p className="mt-2.5 max-w-2xl font-sans text-xs leading-relaxed text-muted sm:text-sm">
+              End-to-end engineering solutions spanning modern full-stack web applications,
+              cloud infrastructure automation, and layered software architecture.
             </p>
           </motion.div>
 
-          {/* Minimal Services List Grid */}
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-24">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.04] bg-[#0e0e11] p-6 sm:p-7 shadow-[-4px_-4px_12px_rgba(255,255,255,0.015),5px_5px_12px_rgba(0,0,0,0.6)] hover:bg-[#121216] hover:border-white/[0.08] transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-[9px] font-bold tracking-widest text-lamp uppercase bg-[#0A0A0C] border border-lamp/20 px-2.5 py-1 rounded-md">
-                      {service.category}
-                    </span>
-                    <span className="font-mono text-xs text-muted/40 font-bold">
-                      0{index + 1}
-                    </span>
-                  </div>
+          {/* Services Grid with Subtle Focus-Dimming Hover */}
+          <div className="group/grid mb-24 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, index) => {
+              const accentGradient = CARD_ACCENT_LINES[service.id] || "via-lamp/55";
+              return (
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: index * 0.07 }}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.07] bg-surface/75 p-6 backdrop-blur-xl transition-all duration-300 sm:p-7 group-hover/grid:opacity-75 hover:!opacity-100 hover:border-white/[0.16] hover:bg-surface"
+                >
+                  {/* Top Subtle Category-Tinted Hairline on Hover */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${accentGradient} to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
+                  />
 
-                  <h3 className="font-display text-lg font-bold text-ink group-hover:text-white transition-colors duration-200">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-2.5 text-xs sm:text-sm text-muted/90 leading-relaxed font-sans">
-                    {service.description}
-                  </p>
-
-                  {service.deliverables && service.deliverables.length > 0 && (
-                    <ul className="mt-4 space-y-2 border-t border-white/[0.04] pt-3.5">
-                      {service.deliverables.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2 font-mono text-xs text-muted/80">
-                          <CheckCircle2 size={13} className="text-lamp flex-shrink-0 mt-0.5" />
-                          <span className="leading-normal">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                {service.skills && service.skills.length > 0 && (
-                  <div className="mt-6 border-t border-white/[0.04] pt-3 flex flex-wrap gap-1.5">
-                    {service.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="font-mono text-[10px] text-zinc-300 bg-[#0A0A0C] border border-white/[0.05] px-2 py-0.5 rounded"
-                      >
-                        {skill}
+                  <div>
+                    <div className="mb-5 flex items-center justify-between">
+                      <span className="rounded-md border border-lamp/20 bg-lamp/[0.08] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-lamp">
+                        {service.category}
                       </span>
-                    ))}
+                      <span className="font-mono text-xs font-medium text-muted/45 transition-colors group-hover:text-lamp/75">
+                        0{index + 1}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display text-lg font-bold tracking-tight text-ink transition-colors duration-200 group-hover:text-white">
+                      {service.title}
+                    </h2>
+
+                    <p className="mt-2.5 font-sans text-xs leading-relaxed text-muted sm:text-sm">
+                      {service.description}
+                    </p>
+
+                    {service.deliverables && service.deliverables.length > 0 && (
+                      <ul className="mt-5 space-y-2.5 border-t border-white/[0.06] pt-4">
+                        {service.deliverables.map((item, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2.5 font-mono text-[11.5px] text-muted/85"
+                          >
+                            <CheckCircle2
+                              size={13}
+                              className="mt-0.5 flex-shrink-0 text-lamp/85"
+                            />
+                            <span className="leading-relaxed">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                )}
-              </motion.div>
-            ))}
+
+                  {service.skills && service.skills.length > 0 && (
+                    <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-4">
+                      {service.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-md border border-white/[0.07] bg-bg/80 px-2.5 py-1 font-mono text-[10.5px] text-muted transition-colors group-hover:border-white/[0.12] group-hover:text-ink/90"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
 
-          {/* Testimonials Showcase */}
-          <div className="border-t border-white/[0.06] pt-16">
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-10 border-l-2 border-lamp/60 pl-4 sm:pl-6">
+          {/* Peer Endorsements & Testimonials Section */}
+          <div className="border-t border-white/[0.07] pt-16">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-l-2 border-lamp/60 pl-4 sm:pl-6">
               <div>
-                <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-lamp uppercase">
-                  PEER ENDORSEMENTS
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-lamp">
+                  Peer Endorsements
                 </p>
-                <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
-                  Feedback & Testimonials
+                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                  Feedback &amp; Testimonials
                 </h2>
               </div>
 
               <button
-                onClick={() => setIsFormOpen(true)}
-                className="inline-flex items-center gap-2 font-mono text-xs font-bold text-lamp bg-lamp/10 border border-lamp/20 px-4 py-2.5 rounded-xl hover:bg-lamp/20 transition-all duration-200"
+                type="button"
+                onClick={() => {
+                  setSubmitError(null);
+                  setIsFormOpen(true);
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border border-lamp/30 bg-lamp/10 px-4 py-2.5 font-mono text-xs font-semibold text-lamp transition-colors duration-200 hover:border-lamp/55 hover:bg-lamp/15"
               >
                 <Plus size={14} />
-                <span>GIVE FEEDBACK</span>
+                <span>Leave Feedback</span>
               </button>
             </div>
 
-            {/* Rotating Testimonial Viewport */}
+            {/* Testimonial Viewport */}
             {isLoading ? (
-              <div className="rounded-2xl border border-white/[0.06] bg-[#0e0e11] p-8 text-center font-mono text-xs text-muted/60">
-                LOADING_TESTIMONIALS...
+              <div className="rounded-2xl border border-white/[0.07] bg-surface/60 p-10 text-center font-mono text-xs text-muted">
+                Loading testimonials...
               </div>
             ) : feedbacks.length > 0 && currentFeedback ? (
-              <div className="relative rounded-2xl border border-white/[0.06] bg-[#0e0e11] p-6 sm:p-10 shadow-[-6px_-6px_16px_rgba(255,255,255,0.015),6px_6px_18px_rgba(0,0,0,0.7)] font-mono">
+              <div
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-surface/75 p-6 backdrop-blur-xl sm:p-10"
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentFeedback.id || currentIndex}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.35 }}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="flex flex-col justify-between space-y-6"
                   >
                     <div>
-                      <div className="flex items-center justify-between border-b border-white/[0.04] pb-4">
-                        <div className="flex items-center gap-1.5 text-lamp">
+                      <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
+                        <div
+                          className="flex items-center gap-1 text-lamp"
+                          aria-label={`${currentFeedback.rating || 5} out of 5 stars`}
+                        >
                           {[...Array(currentFeedback.rating || 5)].map((_, i) => (
                             <Star key={i} size={14} className="fill-lamp" />
                           ))}
                         </div>
-                        <MessageSquareQuote size={20} className="text-white/10" />
+                        <Quote size={20} className="text-white/15" />
                       </div>
 
-                      <p className="mt-5 text-sm sm:text-base text-muted/95 font-sans leading-relaxed italic">
-                        "{currentFeedback.comment}"
+                      <p className="mt-6 font-sans text-sm leading-relaxed text-ink/90 sm:text-base">
+                        &ldquo;{currentFeedback.comment}&rdquo;
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2">
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                       <div>
-                        <h4 className="font-display text-sm sm:text-base font-bold text-ink">
+                        <h3 className="font-display text-sm font-bold text-ink sm:text-base">
                           {currentFeedback.name}
-                        </h4>
-                        <p className="text-xs text-lamp/80 mt-0.5">
+                        </h3>
+                        <p className="mt-0.5 font-mono text-xs text-lamp/85">
                           {currentFeedback.role}
                         </p>
                       </div>
 
-                      {/* Rotation Controls */}
-                      <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-1">
-                          {feedbacks.map((_, i) => (
-                            <span
-                              key={i}
-                              onClick={() => setCurrentIndex(i)}
-                              className={`h-1.5 rounded-full cursor-pointer transition-all duration-300 ${
-                                i === currentIndex ? "w-5 bg-lamp" : "w-1.5 bg-white/20"
-                              }`}
-                            />
-                          ))}
-                        </div>
+                      {/* Pagination & Controls */}
+                      {feedbacks.length > 1 && (
+                        <div className="flex items-center gap-3">
+                          <div className="flex items-center gap-1.5">
+                            {feedbacks.map((_, i) => (
+                              <button
+                                key={i}
+                                type="button"
+                                aria-label={`Go to testimonial ${i + 1}`}
+                                onClick={() => setCurrentIndex(i)}
+                                className={`h-1.5 rounded-full transition-all duration-300 ${
+                                  i === currentIndex
+                                    ? "w-5 bg-lamp"
+                                    : "w-1.5 bg-white/20 hover:bg-white/40"
+                                }`}
+                              />
+                            ))}
+                          </div>
 
-                        <div className="flex items-center gap-1 ml-2">
-                          <button
-                            onClick={handlePrev}
-                            className="p-1.5 rounded-lg bg-[#0A0A0C] border border-white/[0.06] text-muted hover:text-white transition-colors"
-                          >
-                            <ChevronLeft size={14} />
-                          </button>
-                          <button
-                            onClick={handleNext}
-                            className="p-1.5 rounded-lg bg-[#0A0A0C] border border-white/[0.06] text-muted hover:text-white transition-colors"
-                          >
-                            <ChevronRight size={14} />
-                          </button>
+                          <div className="ml-2 flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={handlePrev}
+                              aria-label="Previous testimonial"
+                              className="rounded-lg border border-white/[0.08] bg-bg/90 p-2 text-muted transition-colors hover:border-white/20 hover:text-ink"
+                            >
+                              <ChevronLeft size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleNext}
+                              aria-label="Next testimonial"
+                              className="rounded-lg border border-white/[0.08] bg-bg/90 p-2 text-muted transition-colors hover:border-white/20 hover:text-ink"
+                            >
+                              <ChevronRight size={14} />
+                            </button>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   </motion.div>
                 </AnimatePresence>
               </div>
             ) : (
-              <div className="rounded-2xl border border-white/[0.06] bg-[#0e0e11] p-8 text-center font-mono text-xs text-muted/60">
-                No feedback recorded yet. Be the first to share your thoughts!
+              <div className="rounded-2xl border border-white/[0.07] bg-surface/60 p-10 text-center font-sans text-xs text-muted sm:text-sm">
+                No testimonials yet. Be the first to share your feedback!
               </div>
             )}
           </div>
-
         </Container>
       </main>
 
-      {/* Realtime Modal Form */}
+      {/* Feedback Submission Modal */}
       <AnimatePresence>
         {isFormOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div
+            onClick={() => setIsFormOpen(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+          >
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#0c0c0f] p-6 shadow-2xl font-mono"
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-md rounded-2xl border border-white/[0.1] bg-surface p-6 shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 mb-4">
-                <div className="flex items-center gap-2 text-lamp font-bold text-xs uppercase">
-                  <Terminal size={14} />
-                  <span>Submit Realtime Feedback</span>
+              <div className="mb-5 flex items-center justify-between border-b border-white/[0.07] pb-3.5">
+                <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                  <Sparkles size={15} className="text-lamp" />
+                  <span>Share Your Feedback</span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="text-muted/60 hover:text-white transition-colors"
+                  aria-label="Close modal"
+                  className="rounded-lg p-1 text-muted transition-colors hover:bg-white/[0.06] hover:text-ink"
                 >
                   <X size={16} />
                 </button>
@@ -323,7 +384,7 @@ export default function ServicesPage() {
 
               <form onSubmit={handleSubmitFeedback} className="space-y-4">
                 <div>
-                  <label className="block text-[10px] text-muted/70 uppercase mb-1">
+                  <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-muted">
                     Your Name *
                   </label>
                   <input
@@ -332,25 +393,25 @@ export default function ServicesPage() {
                     placeholder="e.g. Kasun Silva"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-lg bg-[#060608] border border-white/[0.08] px-3.5 py-2 text-xs text-ink placeholder:text-muted/40 focus:border-lamp focus:outline-none"
+                    className="w-full rounded-xl border border-white/[0.08] bg-bg px-3.5 py-2.5 text-xs text-ink placeholder:text-muted/45 transition-colors focus:border-lamp/60 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] text-muted/70 uppercase mb-1">
+                  <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-muted">
                     Role / Organization
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. Software Engineer / Student"
+                    placeholder="e.g. Software Engineer / Undergraduate"
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full rounded-lg bg-[#060608] border border-white/[0.08] px-3.5 py-2 text-xs text-ink placeholder:text-muted/40 focus:border-lamp focus:outline-none"
+                    className="w-full rounded-xl border border-white/[0.08] bg-bg px-3.5 py-2.5 text-xs text-ink placeholder:text-muted/45 transition-colors focus:border-lamp/60 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] text-muted/70 uppercase mb-1">
+                  <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-muted">
                     Rating
                   </label>
                   <div className="flex items-center gap-1 text-lamp">
@@ -358,11 +419,12 @@ export default function ServicesPage() {
                       <button
                         type="button"
                         key={star}
+                        aria-label={`Rate ${star} stars`}
                         onClick={() => setFormData({ ...formData, rating: star })}
-                        className="p-1 hover:scale-110 transition-transform"
+                        className="rounded-md p-1 transition-transform hover:scale-110"
                       >
                         <Star
-                          size={16}
+                          size={17}
                           className={star <= formData.rating ? "fill-lamp" : "text-white/20"}
                         />
                       </button>
@@ -371,26 +433,30 @@ export default function ServicesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] text-muted/70 uppercase mb-1">
-                    Feedback Comment *
+                  <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-muted">
+                    Feedback *
                   </label>
                   <textarea
                     required
                     rows={3}
-                    placeholder="Share your thoughts or peer feedback..."
+                    placeholder="Share your thoughts on collaborating or working with Sadew..."
                     value={formData.comment}
                     onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
-                    className="w-full rounded-lg bg-[#060608] border border-white/[0.08] px-3.5 py-2 text-xs text-ink placeholder:text-muted/40 focus:border-lamp focus:outline-none font-sans"
+                    className="w-full rounded-xl border border-white/[0.08] bg-bg px-3.5 py-2.5 font-sans text-xs text-ink placeholder:text-muted/45 transition-colors focus:border-lamp/60 focus:outline-none"
                   />
                 </div>
+
+                {submitError && (
+                  <p className="font-sans text-xs text-rose-400">{submitError}</p>
+                )}
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full flex items-center justify-center gap-2 rounded-lg bg-lamp/10 border border-lamp/30 px-4 py-2.5 text-xs font-bold text-lamp hover:bg-lamp/20 transition-all duration-200 mt-2"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-lamp px-4 py-2.5 font-mono text-xs font-bold text-[#1A1206] transition-all duration-200 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <Send size={12} />
-                  <span>{isSubmitting ? "TRANSMITTING..." : "SUBMIT FEEDBACK"}</span>
+                  <Send size={13} />
+                  <span>{isSubmitting ? "Submitting..." : "Submit Feedback"}</span>
                 </button>
               </form>
             </motion.div>
@@ -398,7 +464,7 @@ export default function ServicesPage() {
         )}
       </AnimatePresence>
 
-      <Contact />
+      <ServiceContact />
     </>
   );
 }
