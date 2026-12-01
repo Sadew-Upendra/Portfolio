@@ -127,22 +127,32 @@ export interface ChatQA {
   answer: string;
 }
 
-export interface RoleDetail {
+export type EmploymentType =
+  | "Full-time"
+  | "Part-time"
+  | "Internship"
+  | "Freelance"
+  | "Contract"
+  | "Volunteer";
+
+export interface WorkRole {
   id: string;
   role: string;
-  period: string;
-  type: "Full-time" | "Part-time" | "Internship" | "Freelance";
+  type: EmploymentType;
+  start: string;
+  end?: string;
   description: string;
-  highlights: string[];
-  skills: string[];
+  highlights?: string[];
+  skills?: string[];
 }
 
 export interface WorkExperience {
   id: string;
   company: string;
-  location: string;
-  totalPeriod: string;
-  roles: RoleDetail[];
+  location: string; // e.g. "Colombo, Sri Lanka · Hybrid"
+  website?: string;
+  logo?: string; // e.g. "/images/companies/acme.png" — a letter is shown if omitted
+  roles: WorkRole[];
 }
 
 export interface ServiceItem {
