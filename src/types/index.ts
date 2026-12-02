@@ -82,12 +82,42 @@ export interface Certificate {
   credentialUrl?: string;
 }
 
-export interface ArticleItem {
-  id: string;
+export type ArticleCategory =
+  | "Software Engineering"
+  | "DevOps & Cloud"
+  | "Backend & Architecture"
+  | "AI & Machine Learning"
+  | "Security & Systems"
+  | "Tech & Perspectives";
+
+export type ArticleBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; level: 2 | 3; text: string }
+  | { type: "list"; ordered?: boolean; items: string[] }
+  | { type: "code"; language: string; filename?: string; code: string }
+  | { type: "callout"; title?: string; text: string }
+  | { type: "image"; src: string; alt: string; caption?: string }
+  | { type: "table"; headers: string[]; rows: string[][] };
+
+export interface ArticleReference {
   title: string;
-  summary: string;
   url: string;
+  source?: string;
+}
+
+export interface ArticleItem {
+  slug: string;
+  title: string;
+  subtitle: string;
+  excerpt: string;
+  category: ArticleCategory;
+  tags: string[];
   date: string;
+  readingTime: string;
+  coverImage?: string;
+  featured?: boolean;
+  blocks: ArticleBlock[];
+  references?: ArticleReference[];
 }
 
 export interface EventItem {
