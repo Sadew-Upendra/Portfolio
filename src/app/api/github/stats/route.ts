@@ -12,13 +12,17 @@ interface GithubProfile {
 }
 
 interface GithubRepo {
-  language: string | null;
+  fork: boolean;
+  languages_url: string;
 }
 
 interface StatsResponse {
   profile: GithubProfile;
   topLanguages: string[];
 }
+
+const EXCLUDED_LANGUAGES = new Set(["HTML", "CSS", "SCSS", "HCL", "Dockerfile",
+              "Shell", "Makefile", "PowerShell", "Batchfile",]);
 
 export async function GET() {
   const username = siteConfig.githubUsername;
@@ -46,10 +50,13 @@ export async function GET() {
   }
 
   const profile: GithubProfile = await profileRes.json();
-  const reposRes = await fetch(`https://api.github.com/users/${username}/repos?per_page=100`, {
-    headers,
-    next: { revalidate: 3600 },
-  });
+  const reposRes = await fetch(
+    `https://api.github.com/users/${username}/repos?per_page=100&type=owner`,
+    {
+      headers,
+      next: { revalidate: 3600 },
+    }
+  );
 
   if (!reposRes.ok) {
     const message = await reposRes.text();
@@ -60,17 +67,38 @@ export async function GET() {
   }
 
   const repos: GithubRepo[] = await reposRes.json();
-  const languageCounts = repos.reduce<Record<string, number>>((acc, repo) => {
-    if (repo.language) {
-      acc[repo.language] = (acc[repo.language] ?? 0) + 1;
-    }
-    return acc;
-  }, {});
+  const ownedRepos = repos.filter((repo) => !repo.fork);
 
-  const topLanguages = Object.entries(languageCounts)
+  const languageMaps = await Promise.all(
+    ownedRepos.map(async (repo) => {
+      const res = await fetch(repo.languages_url, {
+        headers,
+        next: { revalidate: 3600 },
+      });
+      if (!res.ok) return {};
+      return (await res.json()) as Record<string, number>;
+    })
+  );
+
+  const languageBytes: Record<string, number> = {};
+
+  for (const langMap of languageMaps) {
+    for (const [lang, bytes] of Object.entries(langMap)) {
+      if (!EXCLUDED_LANGUAGES.has(lang)) {
+        languageBytes[lang] = (languageBytes[lang] ?? 0) + bytes;
+      }
+    }
+  }
+
+  const sorted = Object.entries(languageBytes)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5)
     .map(([language]) => language);
+
+  // Java list should always be at the top if it exists in the list
+  const topLanguages = sorted.includes("Java")
+    ? ["Java", ...sorted.filter((lang) => lang !== "Java")]
+    : sorted;
 
   const response: StatsResponse = {
     profile,

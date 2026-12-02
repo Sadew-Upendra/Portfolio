@@ -21,6 +21,7 @@ export function Profiles() {
       className="relative scroll-mt-20 border-t border-border/40 py-20 md:py-28"
     >
       <Container className="max-w-4xl">
+        <div className="mx-auto max-w-3xl">
         {/* Centered Spotlight Box */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -95,6 +96,7 @@ export function Profiles() {
             </div>
           </div>
         </motion.div>
+        </div>
       </Container>
     </section>
   );

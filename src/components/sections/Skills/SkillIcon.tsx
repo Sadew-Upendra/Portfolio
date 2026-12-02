@@ -167,7 +167,13 @@ export function SkillIcon({
   iconKey: string;
   size?: number;
 }) {
-  const target = iconMap[iconKey.toLowerCase().replace(/[^a-z0-9]/g, "")];
+  const normalizedKey = iconKey
+    .toLowerCase()
+    .replace(/#/g, "sharp")
+    .replace(/\+\+/g, "plusplus")
+    .replace(/[^a-z0-9]/g, "");
+
+  const target = iconMap[normalizedKey];
   const IconComponent = target?.component ?? Braces;
   const colorClass = target?.colorClass ?? "text-lamp";
 
