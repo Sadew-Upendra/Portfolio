@@ -14,7 +14,7 @@ export const projects: Project[] = [
       frontend: "https://github.com/Sadew-Upendra/FoodOrder-Frontend",
       backend: "https://github.com/Sadew-Upendra/FoodOrder-Backend",
     },
-    live: { type: "website", url: "https://foodiexpress.vercel.app" },
+    live: { type: "website", url: "https://foodie-express-online.vercel.app" },
     featured: true,
   },
   {
@@ -23,13 +23,13 @@ export const projects: Project[] = [
     subtitle: "Disaster Relief Coordination Platform",
     summary:
       "Live map disaster relief platform with AI-triaged requests, PostGIS supply matching, and event-driven microservices.",
-    image: null,
-    tech: ["Spring Boot", "Next.js", "PostgreSQL", "Kafka", "Kubernetes", "AWS"],
+    image: "/images/projects/reliefgrid.png",
+    tech: ["Spring Boot", "Next.js", "PostgreSQL", "FastAPI", "Docker", "Microservices"],
     repo: {
       type: "single",
       url: "https://github.com/Sadew-Upendra/ReliefGrid",
     },
-    live: null,
+    live: { type: "website", url: "https://reliefgrid-portal.vercel.app" },
     featured: true,
     details: {
       fullTech: [

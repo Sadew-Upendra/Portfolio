@@ -2,7 +2,7 @@ import { SocialLink } from "@/types";
 
 export const siteConfig = {
   name: "Sadew Upendra",
-  siteUrl: "https://your-domain.com",
+  siteUrl: "https://sadewupendra.vercel.app",
   tagline:
     "CS undergraduate crafting resilient full-stack architectures — bridging Spring Boot, React, and intelligent systems.",
   // Typing hero titles — edit freely, order matters.
@@ -36,5 +36,5 @@ export const contactDetails = {
 
 export const footerQuote = {
   text: "Simplicity is prerequisite for reliability.",
-  author: "Edske Dijkstra",
+  author: "Edsger Dijkstra",
 };
